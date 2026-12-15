@@ -469,7 +469,6 @@ input[type="file"] {
     line-height: 1.8;
 }
 
-<<<<<<< HEAD
 .score-explanation .analysis-meta {
     margin-top: 0.75rem;
     font-size: 0.85rem;
@@ -477,8 +476,6 @@ input[type="file"] {
     font-weight: 500;
 }
 
-=======
->>>>>>> b0ac677b10a67d498e2a4952613532606600aaf9
 /* Results Grid */
 .results-grid {
     display: grid;
