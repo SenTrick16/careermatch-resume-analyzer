@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import json
 import os
 import re
@@ -136,6 +137,28 @@ class ResumeAnalyzer:
 
     def analyze_match(self, resume_text: str, job_description: str) -> dict:
         """Analyze how well resume matches job description."""
+=======
+import google.generativeai as genai
+import json
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+class ResumeAnalyzer:
+    
+    def __init__(self):
+        api_key = os.getenv("GEMINI_API_KEY")
+        if not api_key:
+            raise ValueError("GEMINI_API_KEY not found in environment variables")
+        
+        genai.configure(api_key=api_key)
+        self.model = genai.GenerativeModel("gemini-2.5-flash")
+    
+    def analyze_match(self, resume_text, job_description):
+        """Analyze how well resume matches job description"""
+        
+>>>>>>> b0ac677b10a67d498e2a4952613532606600aaf9
         prompt = f"""
         Compare the following resume with the job description and provide a detailed analysis.
 
@@ -160,6 +183,7 @@ class ResumeAnalyzer:
         """
 
         try:
+<<<<<<< HEAD
             response_text = self._generate_with_retry_and_fallback(prompt)
             analysis = self._extract_json(response_text)
 
@@ -197,9 +221,61 @@ class ResumeAnalyzer:
             return {
                 "success": False,
                 "error": str(e),
+=======
+            response = self.model.generate_content(prompt)
+            response_text = response.text.strip()
+            
+            # Remove markdown code blocks if present
+            if response_text.startswith("```json"):
+                response_text = response_text[7:]  # Remove ```json
+            if response_text.startswith("```"):
+                response_text = response_text[3:]  # Remove ```
+            if response_text.endswith("```"):
+                response_text = response_text[:-3]  # Remove ```
+            
+            response_text = response_text.strip()
+            
+            # Parse JSON response
+            analysis = json.loads(response_text)
+            
+            # Validate required fields
+            required_fields = [
+                "match_score",
+                "score_explanation",
+                "key_strengths",
+                "key_gaps",
+                "missing_keywords",
+                "improvement_suggestions"
+            ]
+            
+            for field in required_fields:
+                if field not in analysis:
+                    return {
+                        "success": False,
+                        "error": f"Missing required field in response: {field}"
+                    }
+            
+            # Ensure match_score is between 0-100
+            analysis["match_score"] = max(0, min(100, int(analysis["match_score"])))
+            
+            return {
+                "success": True,
+                "analysis": analysis
+            }
+            
+        except json.JSONDecodeError as e:
+            return {
+                "success": False,
+                "error": f"Invalid JSON in API response: {str(e)}"
+>>>>>>> b0ac677b10a67d498e2a4952613532606600aaf9
             }
         except Exception as e:
             return {
                 "success": False,
+<<<<<<< HEAD
                 "error": f"Error analyzing resume: {str(e)}",
             }
+=======
+                "error": f"Error analyzing resume: {str(e)}"
+            }
+>>>>>>> b0ac677b10a67d498e2a4952613532606600aaf9
