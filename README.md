@@ -119,7 +119,32 @@ python scripts/benchmark.py --base-url http://127.0.0.1:8000
 
 ---
 
-## Deploy on AWS EC2 (Docker + Nginx + Redis)
+## Free Deployment (No Credit Card Required)
+
+### Option 1: Render (Free Docker Web Service — Recommended for GitHub Auto-Deploy)
+- **Cost:** \$0/month, **no credit card required** (`512 MB` RAM; sleeps after 15 min idle, wakes on request).
+1. Push this repo to GitHub (`git push origin main`).
+2. Sign in to [Render](https://render.com) with GitHub → **New + → Web Service**.
+3. Select your repository and choose **Docker** as the runtime and **Free** as the instance type.
+4. Add environment variable `GEMINI_API_KEY` (and optional `ALLOWED_ORIGINS=*`).
+5. Click **Create Web Service** — `Dockerfile` automatically binds to Render's injected `$PORT`.
+
+### Option 2: Hugging Face Spaces (Free 16 GB RAM Docker Space)
+- **Cost:** \$0/month, **no credit card required** (`2 vCPU`, `16 GB RAM`, always-free CPU Basic).
+1. Create a free Space at [huggingface.co/spaces](https://huggingface.co/spaces) → choose **Docker (Blank)**.
+2. Push your files and add this YAML header at the top of the Space's `README.md`:
+   ```yaml
+   ---
+   title: CareerMatch Resume Analyzer
+   sdk: docker
+   app_port: 8000
+   ---
+   ```
+3. In the Space's **Settings → Variables and secrets**, add `GEMINI_API_KEY` as a secret.
+
+---
+
+## Deploy on AWS EC2 (Docker + Nginx + Redis — Requires Card Verification)
 
 ### 1. Protect Your Wallet First
 - Open **AWS Billing & Cost Management → Budgets** and create a **Zero-Spend / \$5 Billing Alert** before launching EC2.
