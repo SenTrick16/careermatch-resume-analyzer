@@ -7,9 +7,9 @@ Full-stack FastAPI + Google GenAI application that parses PDF, DOCX, and TXT res
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115%2B-blue)](https://fastapi.tiangolo.com/)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
-- **Live Demo:** http://13.211.16.49/
-- **Health & Cache Metrics:** http://13.211.16.49/health
-- **Interactive API Docs:** http://13.211.16.49/docs
+- **Live Demo:** http://careermatch-seven.duckdns.org/
+- **Health & Cache Metrics:** http://careermatch-seven.duckdns.org/health
+- **Interactive API Docs:** http://careermatch-seven.duckdns.org/docs
 
 ---
 
@@ -39,7 +39,7 @@ flowchart LR
 
 ## Measured Performance Benchmarks
 
-Measured against the live AWS EC2 deployment (`http://13.211.16.49`, Nginx + FastAPI + Redis) using [`scripts/benchmark.py`](scripts/benchmark.py):
+Measured against the live AWS EC2 deployment (`http://careermatch-seven.duckdns.org`, Nginx + FastAPI + Redis) using [`scripts/benchmark.py`](scripts/benchmark.py):
 
 | Operation | Samples | Mean | p50 | p95 |
 | --- | ---: | ---: | ---: | ---: |
